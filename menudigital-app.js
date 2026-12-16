@@ -327,7 +327,6 @@ const MENU = Object.freeze([
         I("huevos|pan o preparación de verde|queso|jamón o proteína según la presentación|jugo de fruta|café, leche o bebida caliente", "eggs|bread or green-plantain preparation|cheese|ham or another protein depending on the presentation|fruit juice|coffee, milk or a hot drink")),
       P("desayuno-continental", "Desayuno continental", "Continental Breakfast", 3.00, "desayunocontinental.webp", "needs_kitchen_confirmation",
         I("pan o tostadas|mantequilla o mermelada|jugo de fruta|café o leche|fruta según la presentación", "bread or toast|butter or jam|fruit juice|coffee or milk|fruit depending on the presentation")),
-      P("humitas", "Humitas", "Humitas", 0.75, "", "needs_kitchen_confirmation", I("", "")),
       P("empanadas", "Empanadas", "Empanadas", 1.25, "empanadas.webp", "confirmed",
         I("masa de empanada|relleno según elección: queso, carne o pollo", "empanada dough|choice of cheese, beef or chicken filling")),
       P("muchines", "Muchines", "Muchines — Ecuadorian Cassava Fritters", 1.25, "muchin.webp", "confirmed",
@@ -388,7 +387,6 @@ const MENU = Object.freeze([
         I("mondongo de res|papa|maní|cebolla|ajo|achiote|condimentos", "beef tripe|potato|peanuts|onion|garlic|achiote|seasonings")),
       P("langostinos-brava", "Langostinos a la brava", "Langostinos a la Brava — House-Style Prawns", 10.00, "langostinosalabrava.webp", "needs_kitchen_confirmation",
         I("langostinos|ajo y cebolla|salsa de la casa de composición variable|aceite o materia grasa de cocción|cilantro y condimentos|arroz, plátano o ensalada como acompañamiento", "prawns|garlic and onion|house sauce with variable ingredients|cooking oil or fat|cilantro and seasonings|rice, plantain or salad as side dishes")),
-      P("pargo-frito", "Pargo frito", "Fried Snapper", 8.00, "", "needs_kitchen_confirmation", I("", "")),
       P("sopa-camaron", "Sopa de camarón", "Shrimp Soup", 8.50, "sopadecamaron.webp", "needs_kitchen_confirmation",
         I("camarón y caldo elaborado con sus cáscaras|cebolla, pimiento, ajo y achiote|cilantro y condimentos|plátano verde rallado en algunas variantes|papa, leche o harina en variantes cremosas", "shrimp and stock made from its shells|onion, bell pepper, garlic and achiote|cilantro and seasonings|grated green plantain in some versions|potato, milk or flour in creamy versions"))
     ])
