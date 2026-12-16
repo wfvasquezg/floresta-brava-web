@@ -242,7 +242,13 @@ function defaultDescription(status) {
 function P(id, es, en, price, file, status, ingredients, description) {
   return Object.freeze({
     id: id,
-    name: L(es, en),
+    get name() {
+      if (id !== "almuerzo-merienda") return L(es, en);
+      const hour = Number(new Intl.DateTimeFormat("en-GB", {
+        timeZone: "America/Guayaquil", hour: "2-digit", hourCycle: "h23"
+      }).format(new Date()));
+      return hour >= 17 ? L("Merienda", "Evening Meal") : L("Almuerzo", "Lunch");
+    },
     description: description || defaultDescription(status),
     ingredients: ingredients || I("", ""),
     ingredientStatus: status,
@@ -271,7 +277,6 @@ const MENU = Object.freeze([
     items: Object.freeze([
       P("almuerzo-merienda", "Almuerzo", "Lunch", 3.00, "almuerzo.webp", "needs_kitchen_confirmation",
         I("sopa del día de preparación variable|arroz o acompañamiento|proteína o plato fuerte del día|ensalada o guarnición|jugo o bebida del día", "variable soup of the day|rice or side dish|daily protein or main course|salad or garnish|juice or drink of the day")),
-      P("merienda", "Merienda", "Evening Meal", 3.00, "", "needs_kitchen_confirmation", I("", "")),
       P("almuerzo-encebollado", "Almuerzos con encebollado", "Lunch with Encebollado", 3.75, "almuerzo-encebollado.webp", "referential",
         I("pescado/albacora|yuca|cebolla colorada|tomate|cilantro|especias|componentes variables del plato fuerte", "fish/tuna|cassava|red onion|tomato|cilantro|spices|variable daily main-course components")),
       P("merienda-pincho", "Meriendas con pincho", "Evening Meal with Skewer", 3.75, "merienda-pincho.webp", "needs_kitchen_confirmation",
@@ -1338,6 +1343,15 @@ function initMenu() {
     updateUrl: false,
     restoreScroll: false
   });
+  let mealName = localized(PRODUCT_BY_ID.get("almuerzo-merienda").name);
+  window.setInterval(() => {
+    const currentName = localized(PRODUCT_BY_ID.get("almuerzo-merienda").name);
+    if (currentName !== mealName) {
+      mealName = currentName;
+      renderAll();
+      applySearchFilter();
+    }
+  }, 15000);
 }
 
 window.FlorestaMenu = Object.freeze({
